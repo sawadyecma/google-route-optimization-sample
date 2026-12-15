@@ -39,6 +39,12 @@ export type Point = {
   // 未設定 = 必須（スキップ不可）。設定すると任意 shipment になりスキップ時にこのコストが課される。
   // shipment 単位の概念なので pickup 側 Point にのみ持たせる。
   penaltyCost?: number;
+  // VisitRequest.duration（分）。この visit（pickup / delivery）にかかる時間。未設定 = 0 分。
+  durationMin?: number;
+  // Shipment.pickupToDeliveryTimeLimit（分）。pickup の開始から delivery の開始までの最大時間
+  // （pickup の duration と途中の待ちは数え、delivery の duration は数えない）。守れない shipment は
+  // 理由なしで skippedShipments に入る。shipment 単位なので pickup 側 Point にのみ持たせる。未設定 = 上限なし。
+  timeLimitMin?: number;
 };
 
 type Mode = 'pickup' | 'delivery' | 'start' | 'end';
@@ -76,6 +82,9 @@ const buildBreakRule = (breaks: BreakItem[]) => {
 
 // ハード／ソフト両方をまとめて 1 つの timeWindow に詰める。
 // いずれも未設定なら undefined（= 時間制約なし）。
+// 分を API の Duration 文字列（秒）に。小数の分も秒に丸めて送る
+const minToDuration = (min: number) => `${Math.max(0, Math.round(min * 60))}s`;
+
 const buildTimeWindows = (point: Point) => {
   const tw: Record<string, unknown> = {};
   if (point.startTime) tw.startTime = toIsoTime(point.startTime);
@@ -214,24 +223,32 @@ const buildRequest = (
         }
       : {}),
     shipments: pickups.map((p, i) => {
+      const d = deliveries[i];
       const pickupTw = buildTimeWindows(p);
-      const deliveryTw = buildTimeWindows(deliveries[i]);
+      const deliveryTw = buildTimeWindows(d);
       return {
         pickups: [
           {
             arrivalWaypoint: { location: { latLng: p.loc } },
             ...(pickupTw ? { timeWindows: pickupTw } : {}),
+            // 0 分（未設定）は送らない（API 既定の 0 と同義）
+            ...(p.durationMin ? { duration: minToDuration(p.durationMin) } : {}),
           },
         ],
         deliveries: [
           {
-            arrivalWaypoint: { location: { latLng: deliveries[i].loc } },
+            arrivalWaypoint: { location: { latLng: d.loc } },
             ...(deliveryTw ? { timeWindows: deliveryTw } : {}),
+            ...(d.durationMin ? { duration: minToDuration(d.durationMin) } : {}),
           },
         ],
         label: `Shipment ${i + 1}`,
         // penaltyCost を設定した shipment は任意（スキップ可）。未設定なら必須。
         ...(p.penaltyCost !== undefined ? { penaltyCost: p.penaltyCost } : {}),
+        // 0 分も有効な値として送る（その shipment は必ずスキップされる）
+        ...(p.timeLimitMin !== undefined
+          ? { pickupToDeliveryTimeLimit: minToDuration(p.timeLimitMin) }
+          : {}),
       };
     }),
     vehicles: [
@@ -392,14 +409,22 @@ const CLEAR_BTN_STYLE: React.CSSProperties = {
   borderRadius: '999px',
 };
 
+// duration・pickupToDeliveryTimeLimit の入力欄（分）の共通スタイル
+const MINUTES_INPUT_STYLE: React.CSSProperties = {
+  fontSize: '11px',
+  padding: '2px 4px',
+  width: '48px',
+};
+
 const PointRow: React.FC<{
   prefix: string;
   point: Point;
+  // pickup 行には shipment 単位の設定（pickupToDeliveryTimeLimit・スキップ時ペナルティ）も出す
+  kind: 'pickup' | 'delivery';
   onRemove: () => void;
   onChange: (patch: Partial<Point>) => void;
-  // shipment 単位のスキップペナルティ入力を表示するか（pickup 行のみ true）
-  showPenalty?: boolean;
-}> = ({ prefix, point, onRemove, onChange, showPenalty }) => {
+}> = ({ prefix, point, kind, onRemove, onChange }) => {
+  const isPickup = kind === 'pickup';
   const hasSoft = !!(point.softStartTime || point.softEndTime);
   const [showSoft, setShowSoft] = useState(hasSoft);
   return (
@@ -545,8 +570,64 @@ const PointRow: React.FC<{
         </div>
       )}
 
+      {/* VisitRequest.duration。この visit にかかる時間（到着から次へ出発するまで） */}
+      <div
+        style={{
+          display: 'flex',
+          alignItems: 'center',
+          gap: '4px',
+          marginTop: '4px',
+          color: '#666',
+        }}
+      >
+        <span
+          title={
+            isPickup
+              ? 'VisitRequest.duration。この pickup にかかる時間。pickupToDeliveryTimeLimit に数える'
+              : 'VisitRequest.duration。この delivery にかかる時間。pickupToDeliveryTimeLimit には数えない'
+          }
+        >
+          duration
+        </span>
+        <CostNumberInput
+          value={point.durationMin}
+          emptyValue={undefined}
+          onCommit={(v) => onChange({ durationMin: v })}
+          placeholder="0"
+          style={MINUTES_INPUT_STYLE}
+        />
+        <span>分</span>
+      </div>
+
+      {/* pickupToDeliveryTimeLimit（shipment 単位＝pickup 行のみ）。未設定=上限なし */}
+      {isPickup && (
+        <div
+          style={{
+            display: 'flex',
+            alignItems: 'center',
+            flexWrap: 'wrap',
+            gap: '4px',
+            marginTop: '4px',
+            color: '#666',
+          }}
+        >
+          <span title="Shipment.pickupToDeliveryTimeLimit。pickup の開始から delivery の開始までの最大時間。pickup の duration と途中の待ち・寄り道は数え、delivery の duration は数えない。守れない shipment は理由なしで skippedShipments に入る">
+            pickupToDeliveryTimeLimit
+          </span>
+          <CostNumberInput
+            value={point.timeLimitMin}
+            emptyValue={undefined}
+            onCommit={(v) => onChange({ timeLimitMin: v })}
+            placeholder="なし"
+            style={MINUTES_INPUT_STYLE}
+          />
+          <span>分</span>
+          <span style={{ color: '#999', fontSize: '10px' }}>delivery の duration は含まない</span>
+        </div>
+      )}
+
       {/* スキップ時ペナルティ（shipment 単位＝pickup 行のみ）。未設定=必須 */}
-      {showPenalty && (
+      {isPickup && (
         <div
           style={{
             display: 'flex',
@@ -1045,6 +1126,25 @@ export function EditorPage() {
       map.set(key, idx + 1);
     });
     return map;
+  }, [result]);
+
+  // shipment ごとの pickup → delivery の時間（秒）＝ delivery の開始 − pickup の開始。
+  // pickupToDeliveryTimeLimit が縛るのと同じ量（delivery の duration は含まない）。
+  const pickupToDeliverySeconds = useMemo(() => {
+    const pickupAt = new Map<number, number>();
+    const seconds = new Map<number, number>();
+    for (const v of result?.routes?.[0]?.visits ?? []) {
+      const si = v.shipmentIndex ?? 0;
+      const t = v.startTime ? Date.parse(v.startTime) : NaN;
+      if (Number.isNaN(t)) continue;
+      if (v.isPickup) {
+        pickupAt.set(si, t);
+        continue;
+      }
+      const from = pickupAt.get(si);
+      if (from !== undefined) seconds.set(si, Math.round((t - from) / 1000));
+    }
+    return seconds;
   }, [result]);
 
   // ソフト違反（遅着/早着）ペナルティの計算式ツールチップ。
@@ -1647,9 +1747,9 @@ export function EditorPage() {
                   key={idx}
                   prefix={`P${idx + 1}`}
                   point={p}
+                  kind="pickup"
                   onRemove={() => removePickup(idx)}
                   onChange={(patch) => updatePickup(idx, patch)}
-                  showPenalty
                 />
               ))}
             </div>
@@ -1662,6 +1762,7 @@ export function EditorPage() {
                   key={idx}
                   prefix={`D${idx + 1}`}
                   point={d}
+                  kind="delivery"
                   onRemove={() => removeDelivery(idx)}
                   onChange={(patch) => updateDelivery(idx, patch)}
                 />
@@ -1775,6 +1876,12 @@ export function EditorPage() {
                   const si = v.shipmentIndex ?? 0;
                   const pt = v.isPickup ? pickups[si] : deliveries[si];
                   const viol = softViolation(pt, v.startTime);
+                  const p2d = v.isPickup ? undefined : pickupToDeliverySeconds.get(si);
+                  const limitMin = pickups[si]?.timeLimitMin;
+                  const limitSec =
+                    limitMin === undefined ? undefined : Math.round(limitMin * 60);
+                  const overLimit =
+                    p2d !== undefined && limitSec !== undefined && p2d > limitSec;
                   return (
                     <li key={idx} style={{ marginBottom: '4px' }}>
                       <strong style={{ color: viol?.kind === 'late' ? color.red : undefined }}>
@@ -1800,6 +1907,38 @@ export function EditorPage() {
                           {viol.kind === 'late'
                             ? `遅延 +${formatMinSec(viol.seconds)}`
                             : `早着 -${formatMinSec(viol.seconds)}`}
+                        </span>
+                      )}
+                      {!!pt?.durationMin && (
+                        <span style={{ marginLeft: '6px', fontSize: '10px', color: '#888' }}>
+                          duration {formatMinSec(Math.round(pt.durationMin * 60))}
+                        </span>
+                      )}
+                      {p2d !== undefined && (
+                        <span
+                          title="pickup の開始から delivery の開始まで（delivery の duration は含まない）。pickupToDeliveryTimeLimit と比べる量"
+                          style={{
+                            marginLeft: '6px',
+                            fontSize: '10px',
+                            fontWeight: 'bold',
+                            color:
+                              limitSec === undefined
+                                ? '#5f6368'
+                                : overLimit
+                                  ? color.red
+                                  : '#137333',
+                            backgroundColor:
+                              limitSec === undefined
+                                ? '#f1f3f4'
+                                : overLimit
+                                  ? '#fce8e6'
+                                  : '#e6f4ea',
+                            borderRadius: radius.sm,
+                            padding: '0 4px',
+                          }}
+                        >
+                          pickup→delivery {formatMinSec(p2d)}
+                          {limitSec !== undefined && ` / 上限 ${formatMinSec(limitSec)}`}
                         </span>
                       )}
                     </li>
@@ -1937,12 +2076,22 @@ export function EditorPage() {
                     <strong>スキップ（未配送）:</strong>
                   </p>
                   <ul style={{ paddingLeft: '18px', margin: 0, color: '#c5221f' }}>
-                    {result.skippedShipments.map((s, idx) => (
-                      <li key={idx}>
-                        {s.label ?? `Shipment ${(s.index ?? 0) + 1}`}
-                        {s.reasons?.[0]?.code ? `（${s.reasons[0].code}）` : ''}
-                      </li>
-                    ))}
+                    {result.skippedShipments.map((s, idx) => {
+                      const limitMin = pickups[s.index ?? 0]?.timeLimitMin;
+                      return (
+                        <li key={idx}>
+                          {s.label ?? `Shipment ${(s.index ?? 0) + 1}`}
+                          {s.reasons?.[0]?.code ? `（${s.reasons[0].code}）` : ''}
+                          {/* pickupToDeliveryTimeLimit を守れずに落ちたときは reasons が付かないので、手がかりを添える */}
+                          {limitMin !== undefined && (
+                            <div style={{ color: '#888', fontSize: '10px' }}>
+                              pickupToDeliveryTimeLimit {formatMinSec(Math.round(limitMin * 60))}{' '}
+                              を設定中。守れないときも reasons は返らない
+                            </div>
+                          )}
+                        </li>
+                      );
+                    })}
                   </ul>
                 </>
               )}

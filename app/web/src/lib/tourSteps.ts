@@ -35,7 +35,7 @@ export const TOUR_STEPS: TourStep[] = [
   {
     target: 'point-list',
     title: '③ 置いた地点を確認・調整',
-    body: '配置した地点の一覧です。各地点に到着の時間枠（ハード／ソフト）を設定したり、Pickup 行ではスキップ時のペナルティも指定できます。',
+    body: '配置した地点の一覧です。各地点に到着の時間枠（ハード／ソフト）と duration（その地点にかかる時間）を設定できます。Pickup 行では pickupToDeliveryTimeLimit（pickup から delivery までの最大時間）とスキップ時のペナルティも指定できます。',
   },
   {
     target: 'global-window',

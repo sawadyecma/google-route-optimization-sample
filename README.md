@@ -63,6 +63,14 @@ Web UI から触る場合は `make dev-server` と `make dev-web` を起動し�
 
 詳細は [docs/solver-only-mode.md](./docs/solver-only-mode.md)。
 
+### duration と pickupToDeliveryTimeLimit を試す（エディタ）
+
+「**エディタ**」タブの地点リストで、Pickup・Delivery ごとの `duration`（`VisitRequest.duration`）と、
+Pickup 行の `pickupToDeliveryTimeLimit`（`Shipment.pickupToDeliveryTimeLimit`）を分で設定できる。
+結果の訪問スケジュールには、Delivery ごとに pickup → delivery の時間（pickup の開始 → delivery の開始）と上限が出る。
+
+仕様の整理と実測ログは [docs/pickup-delivery-ride-time.md](./docs/pickup-delivery-ride-time.md)。
+
 ### CLI（cmd）で API を実行
 
 ```bash

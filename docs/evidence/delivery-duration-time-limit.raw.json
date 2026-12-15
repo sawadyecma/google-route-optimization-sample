@@ -1,0 +1,1861 @@
+{
+  "measuredAt": "2026-12-15T02:29:45.278Z",
+  "cases": [
+    {
+      "name": "E1 dur(P)=600 dur(D)=0 TL=1800",
+      "request": {
+        "model": {
+          "globalStartTime": "2026-12-15T00:00:00Z",
+          "globalEndTime": "2026-12-15T12:00:00Z",
+          "durationDistanceMatrixSrcTags": [
+            "D",
+            "P1",
+            "Q1"
+          ],
+          "durationDistanceMatrixDstTags": [
+            "D",
+            "P1",
+            "Q1"
+          ],
+          "durationDistanceMatrices": [
+            {
+              "rows": [
+                {
+                  "durations": [
+                    "0s",
+                    "600s",
+                    "1500s"
+                  ]
+                },
+                {
+                  "durations": [
+                    "600s",
+                    "0s",
+                    "1200s"
+                  ]
+                },
+                {
+                  "durations": [
+                    "600s",
+                    "1200s",
+                    "0s"
+                  ]
+                }
+              ]
+            }
+          ],
+          "shipments": [
+            {
+              "label": "乗客A",
+              "pickupToDeliveryTimeLimit": "1800s",
+              "pickups": [
+                {
+                  "tags": [
+                    "P1"
+                  ],
+                  "duration": "600s"
+                }
+              ],
+              "deliveries": [
+                {
+                  "tags": [
+                    "Q1"
+                  ],
+                  "duration": "0s"
+                }
+              ]
+            }
+          ],
+          "vehicles": [
+            {
+              "label": "車両1",
+              "startTags": [
+                "D"
+              ],
+              "endTags": [
+                "D"
+              ],
+              "costPerHour": 1
+            }
+          ]
+        }
+      },
+      "ok": true,
+      "response": {
+        "routes": [
+          {
+            "vehicleLabel": "車両1",
+            "vehicleStartTime": "2026-12-15T00:00:00Z",
+            "vehicleEndTime": "2026-12-15T00:50:00Z",
+            "visits": [
+              {
+                "isPickup": true,
+                "startTime": "2026-12-15T00:10:00Z",
+                "detour": "0s",
+                "shipmentLabel": "乗客A",
+                "visitType": "PICKUP_SHIPMENT"
+              },
+              {
+                "startTime": "2026-12-15T00:40:00Z",
+                "detour": "0s",
+                "shipmentLabel": "乗客A",
+                "visitType": "DELIVER_SHIPMENT"
+              }
+            ],
+            "transitions": [
+              {
+                "travelDuration": "600s",
+                "waitDuration": "0s",
+                "totalDuration": "600s",
+                "startTime": "2026-12-15T00:00:00Z"
+              },
+              {
+                "travelDuration": "1200s",
+                "waitDuration": "0s",
+                "totalDuration": "1200s",
+                "startTime": "2026-12-15T00:20:00Z"
+              },
+              {
+                "travelDuration": "600s",
+                "waitDuration": "0s",
+                "totalDuration": "600s",
+                "startTime": "2026-12-15T00:40:00Z"
+              }
+            ],
+            "metrics": {
+              "performedShipmentCount": 1,
+              "travelDuration": "2400s",
+              "waitDuration": "0s",
+              "delayDuration": "0s",
+              "breakDuration": "0s",
+              "visitDuration": "600s",
+              "totalDuration": "3000s",
+              "performedMandatoryShipmentCount": 1
+            },
+            "routeCosts": {
+              "model.vehicles.cost_per_hour": 0.8333333333333334
+            },
+            "routeTotalCost": 0.8333333333333334,
+            "vehicleFullness": {
+              "maxFullness": 0.06944444444444445,
+              "activeSpan": 0.06944444444444445
+            }
+          }
+        ],
+        "metrics": {
+          "aggregatedRouteMetrics": {
+            "performedShipmentCount": 1,
+            "travelDuration": "2400s",
+            "waitDuration": "0s",
+            "delayDuration": "0s",
+            "breakDuration": "0s",
+            "visitDuration": "600s",
+            "totalDuration": "3000s",
+            "performedMandatoryShipmentCount": 1
+          },
+          "usedVehicleCount": 1,
+          "earliestVehicleStartTime": "2026-12-15T00:00:00Z",
+          "latestVehicleEndTime": "2026-12-15T00:50:00Z",
+          "totalCost": 0.8333333333333334,
+          "costs": {
+            "model.vehicles.cost_per_hour": 0.8333333333333334
+          }
+        }
+      }
+    },
+    {
+      "name": "E1 dur(P)=600 dur(D)=900 TL=1800",
+      "request": {
+        "model": {
+          "globalStartTime": "2026-12-15T00:00:00Z",
+          "globalEndTime": "2026-12-15T12:00:00Z",
+          "durationDistanceMatrixSrcTags": [
+            "D",
+            "P1",
+            "Q1"
+          ],
+          "durationDistanceMatrixDstTags": [
+            "D",
+            "P1",
+            "Q1"
+          ],
+          "durationDistanceMatrices": [
+            {
+              "rows": [
+                {
+                  "durations": [
+                    "0s",
+                    "600s",
+                    "1500s"
+                  ]
+                },
+                {
+                  "durations": [
+                    "600s",
+                    "0s",
+                    "1200s"
+                  ]
+                },
+                {
+                  "durations": [
+                    "600s",
+                    "1200s",
+                    "0s"
+                  ]
+                }
+              ]
+            }
+          ],
+          "shipments": [
+            {
+              "label": "乗客A",
+              "pickupToDeliveryTimeLimit": "1800s",
+              "pickups": [
+                {
+                  "tags": [
+                    "P1"
+                  ],
+                  "duration": "600s"
+                }
+              ],
+              "deliveries": [
+                {
+                  "tags": [
+                    "Q1"
+                  ],
+                  "duration": "900s"
+                }
+              ]
+            }
+          ],
+          "vehicles": [
+            {
+              "label": "車両1",
+              "startTags": [
+                "D"
+              ],
+              "endTags": [
+                "D"
+              ],
+              "costPerHour": 1
+            }
+          ]
+        }
+      },
+      "ok": true,
+      "response": {
+        "routes": [
+          {
+            "vehicleLabel": "車両1",
+            "vehicleStartTime": "2026-12-15T00:00:00Z",
+            "vehicleEndTime": "2026-12-15T01:05:00Z",
+            "visits": [
+              {
+                "isPickup": true,
+                "startTime": "2026-12-15T00:10:00Z",
+                "detour": "0s",
+                "shipmentLabel": "乗客A",
+                "visitType": "PICKUP_SHIPMENT"
+              },
+              {
+                "startTime": "2026-12-15T00:40:00Z",
+                "detour": "0s",
+                "shipmentLabel": "乗客A",
+                "visitType": "DELIVER_SHIPMENT"
+              }
+            ],
+            "transitions": [
+              {
+                "travelDuration": "600s",
+                "waitDuration": "0s",
+                "totalDuration": "600s",
+                "startTime": "2026-12-15T00:00:00Z"
+              },
+              {
+                "travelDuration": "1200s",
+                "waitDuration": "0s",
+                "totalDuration": "1200s",
+                "startTime": "2026-12-15T00:20:00Z"
+              },
+              {
+                "travelDuration": "600s",
+                "waitDuration": "0s",
+                "totalDuration": "600s",
+                "startTime": "2026-12-15T00:55:00Z"
+              }
+            ],
+            "metrics": {
+              "performedShipmentCount": 1,
+              "travelDuration": "2400s",
+              "waitDuration": "0s",
+              "delayDuration": "0s",
+              "breakDuration": "0s",
+              "visitDuration": "1500s",
+              "totalDuration": "3900s",
+              "performedMandatoryShipmentCount": 1
+            },
+            "routeCosts": {
+              "model.vehicles.cost_per_hour": 1.0833333333333333
+            },
+            "routeTotalCost": 1.0833333333333333,
+            "vehicleFullness": {
+              "maxFullness": 0.09027777777777778,
+              "activeSpan": 0.09027777777777778
+            }
+          }
+        ],
+        "metrics": {
+          "aggregatedRouteMetrics": {
+            "performedShipmentCount": 1,
+            "travelDuration": "2400s",
+            "waitDuration": "0s",
+            "delayDuration": "0s",
+            "breakDuration": "0s",
+            "visitDuration": "1500s",
+            "totalDuration": "3900s",
+            "performedMandatoryShipmentCount": 1
+          },
+          "usedVehicleCount": 1,
+          "earliestVehicleStartTime": "2026-12-15T00:00:00Z",
+          "latestVehicleEndTime": "2026-12-15T01:05:00Z",
+          "totalCost": 1.0833333333333333,
+          "costs": {
+            "model.vehicles.cost_per_hour": 1.0833333333333333
+          }
+        }
+      }
+    },
+    {
+      "name": "E1 dur(P)=600 dur(D)=3600 TL=1800",
+      "request": {
+        "model": {
+          "globalStartTime": "2026-12-15T00:00:00Z",
+          "globalEndTime": "2026-12-15T12:00:00Z",
+          "durationDistanceMatrixSrcTags": [
+            "D",
+            "P1",
+            "Q1"
+          ],
+          "durationDistanceMatrixDstTags": [
+            "D",
+            "P1",
+            "Q1"
+          ],
+          "durationDistanceMatrices": [
+            {
+              "rows": [
+                {
+                  "durations": [
+                    "0s",
+                    "600s",
+                    "1500s"
+                  ]
+                },
+                {
+                  "durations": [
+                    "600s",
+                    "0s",
+                    "1200s"
+                  ]
+                },
+                {
+                  "durations": [
+                    "600s",
+                    "1200s",
+                    "0s"
+                  ]
+                }
+              ]
+            }
+          ],
+          "shipments": [
+            {
+              "label": "乗客A",
+              "pickupToDeliveryTimeLimit": "1800s",
+              "pickups": [
+                {
+                  "tags": [
+                    "P1"
+                  ],
+                  "duration": "600s"
+                }
+              ],
+              "deliveries": [
+                {
+                  "tags": [
+                    "Q1"
+                  ],
+                  "duration": "3600s"
+                }
+              ]
+            }
+          ],
+          "vehicles": [
+            {
+              "label": "車両1",
+              "startTags": [
+                "D"
+              ],
+              "endTags": [
+                "D"
+              ],
+              "costPerHour": 1
+            }
+          ]
+        }
+      },
+      "ok": true,
+      "response": {
+        "routes": [
+          {
+            "vehicleLabel": "車両1",
+            "vehicleStartTime": "2026-12-15T00:00:00Z",
+            "vehicleEndTime": "2026-12-15T01:50:00Z",
+            "visits": [
+              {
+                "isPickup": true,
+                "startTime": "2026-12-15T00:10:00Z",
+                "detour": "0s",
+                "shipmentLabel": "乗客A",
+                "visitType": "PICKUP_SHIPMENT"
+              },
+              {
+                "startTime": "2026-12-15T00:40:00Z",
+                "detour": "0s",
+                "shipmentLabel": "乗客A",
+                "visitType": "DELIVER_SHIPMENT"
+              }
+            ],
+            "transitions": [
+              {
+                "travelDuration": "600s",
+                "waitDuration": "0s",
+                "totalDuration": "600s",
+                "startTime": "2026-12-15T00:00:00Z"
+              },
+              {
+                "travelDuration": "1200s",
+                "waitDuration": "0s",
+                "totalDuration": "1200s",
+                "startTime": "2026-12-15T00:20:00Z"
+              },
+              {
+                "travelDuration": "600s",
+                "waitDuration": "0s",
+                "totalDuration": "600s",
+                "startTime": "2026-12-15T01:40:00Z"
+              }
+            ],
+            "metrics": {
+              "performedShipmentCount": 1,
+              "travelDuration": "2400s",
+              "waitDuration": "0s",
+              "delayDuration": "0s",
+              "breakDuration": "0s",
+              "visitDuration": "4200s",
+              "totalDuration": "6600s",
+              "performedMandatoryShipmentCount": 1
+            },
+            "routeCosts": {
+              "model.vehicles.cost_per_hour": 1.8333333333333333
+            },
+            "routeTotalCost": 1.8333333333333333,
+            "vehicleFullness": {
+              "maxFullness": 0.1527777777777778,
+              "activeSpan": 0.1527777777777778
+            }
+          }
+        ],
+        "metrics": {
+          "aggregatedRouteMetrics": {
+            "performedShipmentCount": 1,
+            "travelDuration": "2400s",
+            "waitDuration": "0s",
+            "delayDuration": "0s",
+            "breakDuration": "0s",
+            "visitDuration": "4200s",
+            "totalDuration": "6600s",
+            "performedMandatoryShipmentCount": 1
+          },
+          "usedVehicleCount": 1,
+          "earliestVehicleStartTime": "2026-12-15T00:00:00Z",
+          "latestVehicleEndTime": "2026-12-15T01:50:00Z",
+          "totalCost": 1.8333333333333333,
+          "costs": {
+            "model.vehicles.cost_per_hour": 1.8333333333333333
+          }
+        }
+      }
+    },
+    {
+      "name": "E1 dur(P)=600 dur(D)=7200 TL=1800",
+      "request": {
+        "model": {
+          "globalStartTime": "2026-12-15T00:00:00Z",
+          "globalEndTime": "2026-12-15T12:00:00Z",
+          "durationDistanceMatrixSrcTags": [
+            "D",
+            "P1",
+            "Q1"
+          ],
+          "durationDistanceMatrixDstTags": [
+            "D",
+            "P1",
+            "Q1"
+          ],
+          "durationDistanceMatrices": [
+            {
+              "rows": [
+                {
+                  "durations": [
+                    "0s",
+                    "600s",
+                    "1500s"
+                  ]
+                },
+                {
+                  "durations": [
+                    "600s",
+                    "0s",
+                    "1200s"
+                  ]
+                },
+                {
+                  "durations": [
+                    "600s",
+                    "1200s",
+                    "0s"
+                  ]
+                }
+              ]
+            }
+          ],
+          "shipments": [
+            {
+              "label": "乗客A",
+              "pickupToDeliveryTimeLimit": "1800s",
+              "pickups": [
+                {
+                  "tags": [
+                    "P1"
+                  ],
+                  "duration": "600s"
+                }
+              ],
+              "deliveries": [
+                {
+                  "tags": [
+                    "Q1"
+                  ],
+                  "duration": "7200s"
+                }
+              ]
+            }
+          ],
+          "vehicles": [
+            {
+              "label": "車両1",
+              "startTags": [
+                "D"
+              ],
+              "endTags": [
+                "D"
+              ],
+              "costPerHour": 1
+            }
+          ]
+        }
+      },
+      "ok": true,
+      "response": {
+        "routes": [
+          {
+            "vehicleLabel": "車両1",
+            "vehicleStartTime": "2026-12-15T00:00:00Z",
+            "vehicleEndTime": "2026-12-15T02:50:00Z",
+            "visits": [
+              {
+                "isPickup": true,
+                "startTime": "2026-12-15T00:10:00Z",
+                "detour": "0s",
+                "shipmentLabel": "乗客A",
+                "visitType": "PICKUP_SHIPMENT"
+              },
+              {
+                "startTime": "2026-12-15T00:40:00Z",
+                "detour": "0s",
+                "shipmentLabel": "乗客A",
+                "visitType": "DELIVER_SHIPMENT"
+              }
+            ],
+            "transitions": [
+              {
+                "travelDuration": "600s",
+                "waitDuration": "0s",
+                "totalDuration": "600s",
+                "startTime": "2026-12-15T00:00:00Z"
+              },
+              {
+                "travelDuration": "1200s",
+                "waitDuration": "0s",
+                "totalDuration": "1200s",
+                "startTime": "2026-12-15T00:20:00Z"
+              },
+              {
+                "travelDuration": "600s",
+                "waitDuration": "0s",
+                "totalDuration": "600s",
+                "startTime": "2026-12-15T02:40:00Z"
+              }
+            ],
+            "metrics": {
+              "performedShipmentCount": 1,
+              "travelDuration": "2400s",
+              "waitDuration": "0s",
+              "delayDuration": "0s",
+              "breakDuration": "0s",
+              "visitDuration": "7800s",
+              "totalDuration": "10200s",
+              "performedMandatoryShipmentCount": 1
+            },
+            "routeCosts": {
+              "model.vehicles.cost_per_hour": 2.8333333333333335
+            },
+            "routeTotalCost": 2.8333333333333335,
+            "vehicleFullness": {
+              "maxFullness": 0.2361111111111111,
+              "activeSpan": 0.2361111111111111
+            }
+          }
+        ],
+        "metrics": {
+          "aggregatedRouteMetrics": {
+            "performedShipmentCount": 1,
+            "travelDuration": "2400s",
+            "waitDuration": "0s",
+            "delayDuration": "0s",
+            "breakDuration": "0s",
+            "visitDuration": "7800s",
+            "totalDuration": "10200s",
+            "performedMandatoryShipmentCount": 1
+          },
+          "usedVehicleCount": 1,
+          "earliestVehicleStartTime": "2026-12-15T00:00:00Z",
+          "latestVehicleEndTime": "2026-12-15T02:50:00Z",
+          "totalCost": 2.8333333333333335,
+          "costs": {
+            "model.vehicles.cost_per_hour": 2.8333333333333335
+          }
+        }
+      }
+    },
+    {
+      "name": "E2 dur(P)=600 dur(D)=0 TL=1740",
+      "request": {
+        "model": {
+          "globalStartTime": "2026-12-15T00:00:00Z",
+          "globalEndTime": "2026-12-15T12:00:00Z",
+          "durationDistanceMatrixSrcTags": [
+            "D",
+            "P1",
+            "Q1"
+          ],
+          "durationDistanceMatrixDstTags": [
+            "D",
+            "P1",
+            "Q1"
+          ],
+          "durationDistanceMatrices": [
+            {
+              "rows": [
+                {
+                  "durations": [
+                    "0s",
+                    "600s",
+                    "1500s"
+                  ]
+                },
+                {
+                  "durations": [
+                    "600s",
+                    "0s",
+                    "1200s"
+                  ]
+                },
+                {
+                  "durations": [
+                    "600s",
+                    "1200s",
+                    "0s"
+                  ]
+                }
+              ]
+            }
+          ],
+          "shipments": [
+            {
+              "label": "乗客A",
+              "pickupToDeliveryTimeLimit": "1740s",
+              "pickups": [
+                {
+                  "tags": [
+                    "P1"
+                  ],
+                  "duration": "600s"
+                }
+              ],
+              "deliveries": [
+                {
+                  "tags": [
+                    "Q1"
+                  ],
+                  "duration": "0s"
+                }
+              ]
+            }
+          ],
+          "vehicles": [
+            {
+              "label": "車両1",
+              "startTags": [
+                "D"
+              ],
+              "endTags": [
+                "D"
+              ],
+              "costPerHour": 1
+            }
+          ]
+        }
+      },
+      "ok": true,
+      "response": {
+        "routes": [
+          {
+            "vehicleLabel": "車両1"
+          }
+        ],
+        "skippedShipments": [
+          {
+            "label": "乗客A"
+          }
+        ],
+        "metrics": {
+          "skippedMandatoryShipmentCount": 1
+        }
+      }
+    },
+    {
+      "name": "E2 dur(P)=600 dur(D)=900 TL=1740",
+      "request": {
+        "model": {
+          "globalStartTime": "2026-12-15T00:00:00Z",
+          "globalEndTime": "2026-12-15T12:00:00Z",
+          "durationDistanceMatrixSrcTags": [
+            "D",
+            "P1",
+            "Q1"
+          ],
+          "durationDistanceMatrixDstTags": [
+            "D",
+            "P1",
+            "Q1"
+          ],
+          "durationDistanceMatrices": [
+            {
+              "rows": [
+                {
+                  "durations": [
+                    "0s",
+                    "600s",
+                    "1500s"
+                  ]
+                },
+                {
+                  "durations": [
+                    "600s",
+                    "0s",
+                    "1200s"
+                  ]
+                },
+                {
+                  "durations": [
+                    "600s",
+                    "1200s",
+                    "0s"
+                  ]
+                }
+              ]
+            }
+          ],
+          "shipments": [
+            {
+              "label": "乗客A",
+              "pickupToDeliveryTimeLimit": "1740s",
+              "pickups": [
+                {
+                  "tags": [
+                    "P1"
+                  ],
+                  "duration": "600s"
+                }
+              ],
+              "deliveries": [
+                {
+                  "tags": [
+                    "Q1"
+                  ],
+                  "duration": "900s"
+                }
+              ]
+            }
+          ],
+          "vehicles": [
+            {
+              "label": "車両1",
+              "startTags": [
+                "D"
+              ],
+              "endTags": [
+                "D"
+              ],
+              "costPerHour": 1
+            }
+          ]
+        }
+      },
+      "ok": true,
+      "response": {
+        "routes": [
+          {
+            "vehicleLabel": "車両1"
+          }
+        ],
+        "skippedShipments": [
+          {
+            "label": "乗客A"
+          }
+        ],
+        "metrics": {
+          "skippedMandatoryShipmentCount": 1
+        }
+      }
+    },
+    {
+      "name": "E2 dur(P)=600 dur(D)=3600 TL=1740",
+      "request": {
+        "model": {
+          "globalStartTime": "2026-12-15T00:00:00Z",
+          "globalEndTime": "2026-12-15T12:00:00Z",
+          "durationDistanceMatrixSrcTags": [
+            "D",
+            "P1",
+            "Q1"
+          ],
+          "durationDistanceMatrixDstTags": [
+            "D",
+            "P1",
+            "Q1"
+          ],
+          "durationDistanceMatrices": [
+            {
+              "rows": [
+                {
+                  "durations": [
+                    "0s",
+                    "600s",
+                    "1500s"
+                  ]
+                },
+                {
+                  "durations": [
+                    "600s",
+                    "0s",
+                    "1200s"
+                  ]
+                },
+                {
+                  "durations": [
+                    "600s",
+                    "1200s",
+                    "0s"
+                  ]
+                }
+              ]
+            }
+          ],
+          "shipments": [
+            {
+              "label": "乗客A",
+              "pickupToDeliveryTimeLimit": "1740s",
+              "pickups": [
+                {
+                  "tags": [
+                    "P1"
+                  ],
+                  "duration": "600s"
+                }
+              ],
+              "deliveries": [
+                {
+                  "tags": [
+                    "Q1"
+                  ],
+                  "duration": "3600s"
+                }
+              ]
+            }
+          ],
+          "vehicles": [
+            {
+              "label": "車両1",
+              "startTags": [
+                "D"
+              ],
+              "endTags": [
+                "D"
+              ],
+              "costPerHour": 1
+            }
+          ]
+        }
+      },
+      "ok": true,
+      "response": {
+        "routes": [
+          {
+            "vehicleLabel": "車両1"
+          }
+        ],
+        "skippedShipments": [
+          {
+            "label": "乗客A"
+          }
+        ],
+        "metrics": {
+          "skippedMandatoryShipmentCount": 1
+        }
+      }
+    },
+    {
+      "name": "E2 dur(P)=600 dur(D)=7200 TL=1740",
+      "request": {
+        "model": {
+          "globalStartTime": "2026-12-15T00:00:00Z",
+          "globalEndTime": "2026-12-15T12:00:00Z",
+          "durationDistanceMatrixSrcTags": [
+            "D",
+            "P1",
+            "Q1"
+          ],
+          "durationDistanceMatrixDstTags": [
+            "D",
+            "P1",
+            "Q1"
+          ],
+          "durationDistanceMatrices": [
+            {
+              "rows": [
+                {
+                  "durations": [
+                    "0s",
+                    "600s",
+                    "1500s"
+                  ]
+                },
+                {
+                  "durations": [
+                    "600s",
+                    "0s",
+                    "1200s"
+                  ]
+                },
+                {
+                  "durations": [
+                    "600s",
+                    "1200s",
+                    "0s"
+                  ]
+                }
+              ]
+            }
+          ],
+          "shipments": [
+            {
+              "label": "乗客A",
+              "pickupToDeliveryTimeLimit": "1740s",
+              "pickups": [
+                {
+                  "tags": [
+                    "P1"
+                  ],
+                  "duration": "600s"
+                }
+              ],
+              "deliveries": [
+                {
+                  "tags": [
+                    "Q1"
+                  ],
+                  "duration": "7200s"
+                }
+              ]
+            }
+          ],
+          "vehicles": [
+            {
+              "label": "車両1",
+              "startTags": [
+                "D"
+              ],
+              "endTags": [
+                "D"
+              ],
+              "costPerHour": 1
+            }
+          ]
+        }
+      },
+      "ok": true,
+      "response": {
+        "routes": [
+          {
+            "vehicleLabel": "車両1"
+          }
+        ],
+        "skippedShipments": [
+          {
+            "label": "乗客A"
+          }
+        ],
+        "metrics": {
+          "skippedMandatoryShipmentCount": 1
+        }
+      }
+    },
+    {
+      "name": "E3 dur(P)=600 dur(D)=7200 TL=1799",
+      "request": {
+        "model": {
+          "globalStartTime": "2026-12-15T00:00:00Z",
+          "globalEndTime": "2026-12-15T12:00:00Z",
+          "durationDistanceMatrixSrcTags": [
+            "D",
+            "P1",
+            "Q1"
+          ],
+          "durationDistanceMatrixDstTags": [
+            "D",
+            "P1",
+            "Q1"
+          ],
+          "durationDistanceMatrices": [
+            {
+              "rows": [
+                {
+                  "durations": [
+                    "0s",
+                    "600s",
+                    "1500s"
+                  ]
+                },
+                {
+                  "durations": [
+                    "600s",
+                    "0s",
+                    "1200s"
+                  ]
+                },
+                {
+                  "durations": [
+                    "600s",
+                    "1200s",
+                    "0s"
+                  ]
+                }
+              ]
+            }
+          ],
+          "shipments": [
+            {
+              "label": "乗客A",
+              "pickupToDeliveryTimeLimit": "1799s",
+              "pickups": [
+                {
+                  "tags": [
+                    "P1"
+                  ],
+                  "duration": "600s"
+                }
+              ],
+              "deliveries": [
+                {
+                  "tags": [
+                    "Q1"
+                  ],
+                  "duration": "7200s"
+                }
+              ]
+            }
+          ],
+          "vehicles": [
+            {
+              "label": "車両1",
+              "startTags": [
+                "D"
+              ],
+              "endTags": [
+                "D"
+              ],
+              "costPerHour": 1
+            }
+          ]
+        }
+      },
+      "ok": true,
+      "response": {
+        "routes": [
+          {
+            "vehicleLabel": "車両1"
+          }
+        ],
+        "skippedShipments": [
+          {
+            "label": "乗客A"
+          }
+        ],
+        "metrics": {
+          "skippedMandatoryShipmentCount": 1
+        }
+      }
+    },
+    {
+      "name": "E4 dur(P)=1200 dur(D)=900 TL=2400",
+      "request": {
+        "model": {
+          "globalStartTime": "2026-12-15T00:00:00Z",
+          "globalEndTime": "2026-12-15T12:00:00Z",
+          "durationDistanceMatrixSrcTags": [
+            "D",
+            "P1",
+            "Q1"
+          ],
+          "durationDistanceMatrixDstTags": [
+            "D",
+            "P1",
+            "Q1"
+          ],
+          "durationDistanceMatrices": [
+            {
+              "rows": [
+                {
+                  "durations": [
+                    "0s",
+                    "600s",
+                    "1500s"
+                  ]
+                },
+                {
+                  "durations": [
+                    "600s",
+                    "0s",
+                    "1200s"
+                  ]
+                },
+                {
+                  "durations": [
+                    "600s",
+                    "1200s",
+                    "0s"
+                  ]
+                }
+              ]
+            }
+          ],
+          "shipments": [
+            {
+              "label": "乗客A",
+              "pickupToDeliveryTimeLimit": "2400s",
+              "pickups": [
+                {
+                  "tags": [
+                    "P1"
+                  ],
+                  "duration": "1200s"
+                }
+              ],
+              "deliveries": [
+                {
+                  "tags": [
+                    "Q1"
+                  ],
+                  "duration": "900s"
+                }
+              ]
+            }
+          ],
+          "vehicles": [
+            {
+              "label": "車両1",
+              "startTags": [
+                "D"
+              ],
+              "endTags": [
+                "D"
+              ],
+              "costPerHour": 1
+            }
+          ]
+        }
+      },
+      "ok": true,
+      "response": {
+        "routes": [
+          {
+            "vehicleLabel": "車両1",
+            "vehicleStartTime": "2026-12-15T00:00:00Z",
+            "vehicleEndTime": "2026-12-15T01:15:00Z",
+            "visits": [
+              {
+                "isPickup": true,
+                "startTime": "2026-12-15T00:10:00Z",
+                "detour": "0s",
+                "shipmentLabel": "乗客A",
+                "visitType": "PICKUP_SHIPMENT"
+              },
+              {
+                "startTime": "2026-12-15T00:50:00Z",
+                "detour": "0s",
+                "shipmentLabel": "乗客A",
+                "visitType": "DELIVER_SHIPMENT"
+              }
+            ],
+            "transitions": [
+              {
+                "travelDuration": "600s",
+                "waitDuration": "0s",
+                "totalDuration": "600s",
+                "startTime": "2026-12-15T00:00:00Z"
+              },
+              {
+                "travelDuration": "1200s",
+                "waitDuration": "0s",
+                "totalDuration": "1200s",
+                "startTime": "2026-12-15T00:30:00Z"
+              },
+              {
+                "travelDuration": "600s",
+                "waitDuration": "0s",
+                "totalDuration": "600s",
+                "startTime": "2026-12-15T01:05:00Z"
+              }
+            ],
+            "metrics": {
+              "performedShipmentCount": 1,
+              "travelDuration": "2400s",
+              "waitDuration": "0s",
+              "delayDuration": "0s",
+              "breakDuration": "0s",
+              "visitDuration": "2100s",
+              "totalDuration": "4500s",
+              "performedMandatoryShipmentCount": 1
+            },
+            "routeCosts": {
+              "model.vehicles.cost_per_hour": 1.25
+            },
+            "routeTotalCost": 1.25,
+            "vehicleFullness": {
+              "maxFullness": 0.10416666666666667,
+              "activeSpan": 0.10416666666666667
+            }
+          }
+        ],
+        "metrics": {
+          "aggregatedRouteMetrics": {
+            "performedShipmentCount": 1,
+            "travelDuration": "2400s",
+            "waitDuration": "0s",
+            "delayDuration": "0s",
+            "breakDuration": "0s",
+            "visitDuration": "2100s",
+            "totalDuration": "4500s",
+            "performedMandatoryShipmentCount": 1
+          },
+          "usedVehicleCount": 1,
+          "earliestVehicleStartTime": "2026-12-15T00:00:00Z",
+          "latestVehicleEndTime": "2026-12-15T01:15:00Z",
+          "totalCost": 1.25,
+          "costs": {
+            "model.vehicles.cost_per_hour": 1.25
+          }
+        }
+      }
+    },
+    {
+      "name": "E4 dur(P)=1200 dur(D)=900 TL=2340",
+      "request": {
+        "model": {
+          "globalStartTime": "2026-12-15T00:00:00Z",
+          "globalEndTime": "2026-12-15T12:00:00Z",
+          "durationDistanceMatrixSrcTags": [
+            "D",
+            "P1",
+            "Q1"
+          ],
+          "durationDistanceMatrixDstTags": [
+            "D",
+            "P1",
+            "Q1"
+          ],
+          "durationDistanceMatrices": [
+            {
+              "rows": [
+                {
+                  "durations": [
+                    "0s",
+                    "600s",
+                    "1500s"
+                  ]
+                },
+                {
+                  "durations": [
+                    "600s",
+                    "0s",
+                    "1200s"
+                  ]
+                },
+                {
+                  "durations": [
+                    "600s",
+                    "1200s",
+                    "0s"
+                  ]
+                }
+              ]
+            }
+          ],
+          "shipments": [
+            {
+              "label": "乗客A",
+              "pickupToDeliveryTimeLimit": "2340s",
+              "pickups": [
+                {
+                  "tags": [
+                    "P1"
+                  ],
+                  "duration": "1200s"
+                }
+              ],
+              "deliveries": [
+                {
+                  "tags": [
+                    "Q1"
+                  ],
+                  "duration": "900s"
+                }
+              ]
+            }
+          ],
+          "vehicles": [
+            {
+              "label": "車両1",
+              "startTags": [
+                "D"
+              ],
+              "endTags": [
+                "D"
+              ],
+              "costPerHour": 1
+            }
+          ]
+        }
+      },
+      "ok": true,
+      "response": {
+        "routes": [
+          {
+            "vehicleLabel": "車両1"
+          }
+        ],
+        "skippedShipments": [
+          {
+            "label": "乗客A"
+          }
+        ],
+        "metrics": {
+          "skippedMandatoryShipmentCount": 1
+        }
+      }
+    },
+    {
+      "name": "E5 shared dur(Q1)=300",
+      "request": {
+        "model": {
+          "globalStartTime": "2026-12-15T00:00:00Z",
+          "globalEndTime": "2026-12-15T12:00:00Z",
+          "durationDistanceMatrixSrcTags": [
+            "D",
+            "P1",
+            "P2",
+            "Q1",
+            "Q2"
+          ],
+          "durationDistanceMatrixDstTags": [
+            "D",
+            "P1",
+            "P2",
+            "Q1",
+            "Q2"
+          ],
+          "durationDistanceMatrices": [
+            {
+              "rows": [
+                {
+                  "durations": [
+                    "0s",
+                    "600s",
+                    "900s",
+                    "2100s",
+                    "2400s"
+                  ]
+                },
+                {
+                  "durations": [
+                    "600s",
+                    "0s",
+                    "300s",
+                    "1500s",
+                    "1800s"
+                  ]
+                },
+                {
+                  "durations": [
+                    "900s",
+                    "300s",
+                    "0s",
+                    "1200s",
+                    "1500s"
+                  ]
+                },
+                {
+                  "durations": [
+                    "2100s",
+                    "1500s",
+                    "1200s",
+                    "0s",
+                    "300s"
+                  ]
+                },
+                {
+                  "durations": [
+                    "2400s",
+                    "1800s",
+                    "1500s",
+                    "300s",
+                    "0s"
+                  ]
+                }
+              ]
+            }
+          ],
+          "shipments": [
+            {
+              "label": "乗客A",
+              "pickups": [
+                {
+                  "tags": [
+                    "P1"
+                  ],
+                  "duration": "300s"
+                }
+              ],
+              "deliveries": [
+                {
+                  "tags": [
+                    "Q1"
+                  ],
+                  "duration": "300s"
+                }
+              ]
+            },
+            {
+              "label": "乗客B",
+              "pickups": [
+                {
+                  "tags": [
+                    "P2"
+                  ],
+                  "duration": "300s"
+                }
+              ],
+              "deliveries": [
+                {
+                  "tags": [
+                    "Q2"
+                  ],
+                  "duration": "300s"
+                }
+              ]
+            }
+          ],
+          "vehicles": [
+            {
+              "label": "車両1",
+              "startTags": [
+                "D"
+              ],
+              "endTags": [
+                "D"
+              ],
+              "costPerHour": 1
+            }
+          ]
+        }
+      },
+      "ok": true,
+      "response": {
+        "routes": [
+          {
+            "vehicleLabel": "車両1",
+            "vehicleStartTime": "2026-12-15T00:00:00Z",
+            "vehicleEndTime": "2026-12-15T01:40:00Z",
+            "visits": [
+              {
+                "isPickup": true,
+                "startTime": "2026-12-15T00:10:00Z",
+                "detour": "0s",
+                "shipmentLabel": "乗客A",
+                "visitType": "PICKUP_SHIPMENT"
+              },
+              {
+                "shipmentIndex": 1,
+                "isPickup": true,
+                "startTime": "2026-12-15T00:20:00Z",
+                "detour": "300s",
+                "shipmentLabel": "乗客B",
+                "visitType": "PICKUP_SHIPMENT"
+              },
+              {
+                "startTime": "2026-12-15T00:45:00Z",
+                "detour": "300s",
+                "shipmentLabel": "乗客A",
+                "visitType": "DELIVER_SHIPMENT"
+              },
+              {
+                "shipmentIndex": 1,
+                "startTime": "2026-12-15T00:55:00Z",
+                "detour": "300s",
+                "shipmentLabel": "乗客B",
+                "visitType": "DELIVER_SHIPMENT"
+              }
+            ],
+            "transitions": [
+              {
+                "travelDuration": "600s",
+                "waitDuration": "0s",
+                "totalDuration": "600s",
+                "startTime": "2026-12-15T00:00:00Z"
+              },
+              {
+                "travelDuration": "300s",
+                "waitDuration": "0s",
+                "totalDuration": "300s",
+                "startTime": "2026-12-15T00:15:00Z"
+              },
+              {
+                "travelDuration": "1200s",
+                "waitDuration": "0s",
+                "totalDuration": "1200s",
+                "startTime": "2026-12-15T00:25:00Z"
+              },
+              {
+                "travelDuration": "300s",
+                "waitDuration": "0s",
+                "totalDuration": "300s",
+                "startTime": "2026-12-15T00:50:00Z"
+              },
+              {
+                "travelDuration": "2400s",
+                "waitDuration": "0s",
+                "totalDuration": "2400s",
+                "startTime": "2026-12-15T01:00:00Z"
+              }
+            ],
+            "metrics": {
+              "performedShipmentCount": 2,
+              "travelDuration": "4800s",
+              "waitDuration": "0s",
+              "delayDuration": "0s",
+              "breakDuration": "0s",
+              "visitDuration": "1200s",
+              "totalDuration": "6000s",
+              "performedMandatoryShipmentCount": 2
+            },
+            "routeCosts": {
+              "model.vehicles.cost_per_hour": 1.6666666666666667
+            },
+            "routeTotalCost": 1.6666666666666667,
+            "vehicleFullness": {
+              "maxFullness": 0.1388888888888889,
+              "activeSpan": 0.1388888888888889
+            }
+          }
+        ],
+        "metrics": {
+          "aggregatedRouteMetrics": {
+            "performedShipmentCount": 2,
+            "travelDuration": "4800s",
+            "waitDuration": "0s",
+            "delayDuration": "0s",
+            "breakDuration": "0s",
+            "visitDuration": "1200s",
+            "totalDuration": "6000s",
+            "performedMandatoryShipmentCount": 2
+          },
+          "usedVehicleCount": 1,
+          "earliestVehicleStartTime": "2026-12-15T00:00:00Z",
+          "latestVehicleEndTime": "2026-12-15T01:40:00Z",
+          "totalCost": 1.6666666666666667,
+          "costs": {
+            "model.vehicles.cost_per_hour": 1.6666666666666667
+          }
+        }
+      }
+    },
+    {
+      "name": "E5 shared dur(Q1)=1200",
+      "request": {
+        "model": {
+          "globalStartTime": "2026-12-15T00:00:00Z",
+          "globalEndTime": "2026-12-15T12:00:00Z",
+          "durationDistanceMatrixSrcTags": [
+            "D",
+            "P1",
+            "P2",
+            "Q1",
+            "Q2"
+          ],
+          "durationDistanceMatrixDstTags": [
+            "D",
+            "P1",
+            "P2",
+            "Q1",
+            "Q2"
+          ],
+          "durationDistanceMatrices": [
+            {
+              "rows": [
+                {
+                  "durations": [
+                    "0s",
+                    "600s",
+                    "900s",
+                    "2100s",
+                    "2400s"
+                  ]
+                },
+                {
+                  "durations": [
+                    "600s",
+                    "0s",
+                    "300s",
+                    "1500s",
+                    "1800s"
+                  ]
+                },
+                {
+                  "durations": [
+                    "900s",
+                    "300s",
+                    "0s",
+                    "1200s",
+                    "1500s"
+                  ]
+                },
+                {
+                  "durations": [
+                    "2100s",
+                    "1500s",
+                    "1200s",
+                    "0s",
+                    "300s"
+                  ]
+                },
+                {
+                  "durations": [
+                    "2400s",
+                    "1800s",
+                    "1500s",
+                    "300s",
+                    "0s"
+                  ]
+                }
+              ]
+            }
+          ],
+          "shipments": [
+            {
+              "label": "乗客A",
+              "pickups": [
+                {
+                  "tags": [
+                    "P1"
+                  ],
+                  "duration": "300s"
+                }
+              ],
+              "deliveries": [
+                {
+                  "tags": [
+                    "Q1"
+                  ],
+                  "duration": "1200s"
+                }
+              ]
+            },
+            {
+              "label": "乗客B",
+              "pickups": [
+                {
+                  "tags": [
+                    "P2"
+                  ],
+                  "duration": "300s"
+                }
+              ],
+              "deliveries": [
+                {
+                  "tags": [
+                    "Q2"
+                  ],
+                  "duration": "300s"
+                }
+              ]
+            }
+          ],
+          "vehicles": [
+            {
+              "label": "車両1",
+              "startTags": [
+                "D"
+              ],
+              "endTags": [
+                "D"
+              ],
+              "costPerHour": 1
+            }
+          ]
+        }
+      },
+      "ok": true,
+      "response": {
+        "routes": [
+          {
+            "vehicleLabel": "車両1",
+            "vehicleStartTime": "2026-12-15T00:00:00Z",
+            "vehicleEndTime": "2026-12-15T01:55:00Z",
+            "visits": [
+              {
+                "isPickup": true,
+                "startTime": "2026-12-15T00:10:00Z",
+                "detour": "0s",
+                "shipmentLabel": "乗客A",
+                "visitType": "PICKUP_SHIPMENT"
+              },
+              {
+                "shipmentIndex": 1,
+                "isPickup": true,
+                "startTime": "2026-12-15T00:20:00Z",
+                "detour": "300s",
+                "shipmentLabel": "乗客B",
+                "visitType": "PICKUP_SHIPMENT"
+              },
+              {
+                "startTime": "2026-12-15T00:45:00Z",
+                "detour": "300s",
+                "shipmentLabel": "乗客A",
+                "visitType": "DELIVER_SHIPMENT"
+              },
+              {
+                "shipmentIndex": 1,
+                "startTime": "2026-12-15T01:10:00Z",
+                "detour": "1200s",
+                "shipmentLabel": "乗客B",
+                "visitType": "DELIVER_SHIPMENT"
+              }
+            ],
+            "transitions": [
+              {
+                "travelDuration": "600s",
+                "waitDuration": "0s",
+                "totalDuration": "600s",
+                "startTime": "2026-12-15T00:00:00Z"
+              },
+              {
+                "travelDuration": "300s",
+                "waitDuration": "0s",
+                "totalDuration": "300s",
+                "startTime": "2026-12-15T00:15:00Z"
+              },
+              {
+                "travelDuration": "1200s",
+                "waitDuration": "0s",
+                "totalDuration": "1200s",
+                "startTime": "2026-12-15T00:25:00Z"
+              },
+              {
+                "travelDuration": "300s",
+                "waitDuration": "0s",
+                "totalDuration": "300s",
+                "startTime": "2026-12-15T01:05:00Z"
+              },
+              {
+                "travelDuration": "2400s",
+                "waitDuration": "0s",
+                "totalDuration": "2400s",
+                "startTime": "2026-12-15T01:15:00Z"
+              }
+            ],
+            "metrics": {
+              "performedShipmentCount": 2,
+              "travelDuration": "4800s",
+              "waitDuration": "0s",
+              "delayDuration": "0s",
+              "breakDuration": "0s",
+              "visitDuration": "2100s",
+              "totalDuration": "6900s",
+              "performedMandatoryShipmentCount": 2
+            },
+            "routeCosts": {
+              "model.vehicles.cost_per_hour": 1.9166666666666667
+            },
+            "routeTotalCost": 1.9166666666666667,
+            "vehicleFullness": {
+              "maxFullness": 0.1597222222222222,
+              "activeSpan": 0.1597222222222222
+            }
+          }
+        ],
+        "metrics": {
+          "aggregatedRouteMetrics": {
+            "performedShipmentCount": 2,
+            "travelDuration": "4800s",
+            "waitDuration": "0s",
+            "delayDuration": "0s",
+            "breakDuration": "0s",
+            "visitDuration": "2100s",
+            "totalDuration": "6900s",
+            "performedMandatoryShipmentCount": 2
+          },
+          "usedVehicleCount": 1,
+          "earliestVehicleStartTime": "2026-12-15T00:00:00Z",
+          "latestVehicleEndTime": "2026-12-15T01:55:00Z",
+          "totalCost": 1.9166666666666667,
+          "costs": {
+            "model.vehicles.cost_per_hour": 1.9166666666666667
+          }
+        }
+      }
+    }
+  ]
+}
